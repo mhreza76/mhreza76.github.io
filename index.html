@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Mahmudul Hasan Reza | Web Application Security</title>
 <meta name="description" content="Md Mahmudul Hasan Reza: web application security, vulnerability detection and secure software development.">
+<link rel="canonical" href="https://mhreza76.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310294a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='31' font-weight='700' text-anchor='middle' fill='%23fff'%3EMR%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mhreza76.github.io/">
+<meta property="og:title" content="Md Mahmudul Hasan Reza">
+<meta property="og:description" content="Software developer moving into web application security research. Seeking a PhD position for Fall 2027.">
+<meta property="og:image" content="https://mhreza76.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#fff;--text:#1d2733;--soft:#53606e;--line:#d8dfe7;--head:#14365c;--link:#0b4fa8;--hero:#10294a;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#11171e;--text:#e4e9ee;--soft:#a5b1bd;--line:#2c3742;--head:#b4d0f0;--link:#8bbcf5;--hero:#0c2140}}
@@ -36,6 +44,13 @@ h1{font-size:50px;letter-spacing:-.01em;margin:0 0 18px}
 
 section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-block:52px;border-top:1px solid var(--line)}
 main section:first-child{border-top:0}
+.menu{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.menu ul{display:flex;gap:4px 28px;overflow-x:auto;scrollbar-width:none}
+.menu a{display:block;padding:15px 0 12px;border-bottom:3px solid transparent;color:var(--soft);text-decoration:none;white-space:nowrap}
+.menu a:hover{color:var(--text)}
+.menu a[aria-current]{color:var(--head);border-color:var(--head);font-weight:600}
+.menu a:focus-visible{outline-offset:-3px}
+section{scroll-margin-top:56px}
 .lead{font-size:21px;line-height:1.5;text-wrap:pretty}
 .questions{margin-top:26px}
 .questions li{padding:14px 0;border-top:1px solid var(--line)}
@@ -43,8 +58,19 @@ main section:first-child{border-top:0}
 .stack p{margin-top:4px}
 .bullets{list-style:disc;padding-left:20px;margin-top:16px}
 .bullets li+li{margin-top:9px}
-.certs{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;margin-top:24px}
+.projects p{margin-top:5px}
+.gallery{min-width:0}
+.certs{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.certs li{flex:0 0 calc(50% - 14px);scroll-snap-align:start}
 .certs a{display:block}
+.noimg{display:grid;place-items:center;aspect-ratio:1.38;border:1px solid var(--line);border-radius:7px;margin-bottom:14px;color:var(--soft)}
+.arrows{display:flex;gap:10px;margin-top:20px}
+.arrows[hidden]{display:none}
+.arrows button{font:inherit;color:var(--link);background:none;border:1px solid var(--line);border-radius:7px;padding:8px 16px;cursor:pointer}
+.arrows button:hover:enabled{border-color:var(--link)}
+.arrows button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.arrows button:disabled{opacity:.45;cursor:default}
 .certs img{display:block;width:100%;aspect-ratio:1.38;object-fit:cover;border:1px solid var(--line);border-radius:7px;background:#fff;margin-bottom:14px}
 footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
 @media (max-width:800px){
@@ -53,7 +79,7 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
  h1{font-size:37px}.role{font-size:18px}.lead{font-size:19px}
  section{grid-template-columns:1fr;gap:20px;padding-block:40px}
 }
-@media (max-width:540px){.certs{grid-template-columns:1fr}.wrap{padding-inline:20px}}
+@media (max-width:640px){.projects{grid-template-columns:1fr;gap:28px}.certs li{flex-basis:88%}.menu ul{gap:4px 22px}.wrap{padding-inline:20px}}
 </style>
 </head>
 <body>
@@ -74,9 +100,19 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
     <img class="photo" src="https://github.com/mhreza76.png?size=460" width="264" height="264" alt="Portrait of Md Mahmudul Hasan Reza">
   </div>
 </header>
+<nav class="menu" aria-label="Sections">
+  <ul class="wrap">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+  </ul>
+</nav>
 
 <main class="wrap">
-<section>
+<section id="research">
   <h2>Research interests</h2>
   <div>
     <p class="lead">I want to study why well-known flaws, such as unsafe file upload, persist in real web software.</p>
@@ -89,7 +125,7 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
   </div>
 </section>
 
-<section>
+<section id="experience">
   <h2>Experience</h2>
   <div>
     <h3>Business Automation Ltd., Dhaka, Bangladesh</h3>
@@ -98,12 +134,56 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
       <li>Assessed 10+ company web applications with security scanners, penetration testing and static analysis.</li>
       <li>Found and fixed weaknesses including unsafe file upload, SQL injection, session-management flaws and weak use of encryption.</li>
       <li>Built web modules, APIs and database schemas with PHP/Laravel, Python/Flask and MySQL.</li>
-      <li>Served as lead developer of a public open-data platform.</li>
     </ul>
   </div>
 </section>
 
-<section>
+<section id="projects">
+  <h2>Projects</h2>
+  <div>
+    <p class="soft">Selected team projects at Business Automation Ltd. The code belongs to the company and its clients, so it isn't public.</p>
+    <ul class="projects">
+      <li>
+        <h3>Open government data platform</h3>
+        <p class="soft">Jun 2023 to Dec 2024</p>
+        <p>Lead developer of a public platform that opens government data and supports UN Sustainable Development Goal 16.</p>
+        <p class="soft">PHP, data visualization</p>
+      </li>
+      <li>
+        <h3>Government ministry platform</h3>
+        <p class="soft">Jan to Dec 2024</p>
+        <p>Coordinated development: analyzed requirements, planned work, guided team members, reviewed deliverables and solved server issues.</p>
+        <p class="soft">Project management, single sign-on</p>
+      </li>
+      <li>
+        <h3>Development goals tracker</h3>
+        <p class="soft">Jan 2023 to Dec 2024</p>
+        <p>Helped build a platform that tracks progress on the UN Sustainable Development Goals with charts and data.</p>
+        <p class="soft">PHP, data visualization</p>
+      </li>
+      <li>
+        <h3>Investment services portal</h3>
+        <p class="soft">Jul 2021 to Jun 2023</p>
+        <p>Built modules for a one-stop portal that connects investors with services from many organizations through APIs and online payment.</p>
+        <p class="soft">PHP, requirements analysis</p>
+      </li>
+      <li>
+        <h3>Certificate verification system</h3>
+        <p class="soft">Jan to Dec 2022</p>
+        <p>Designed the interface that lets the public check licenses, certificates and test reports by scanning a QR code.</p>
+        <p class="soft">PHP, certificate management</p>
+      </li>
+      <li>
+        <h3>Travel agency registration system</h3>
+        <p class="soft">Jan to Jun 2022</p>
+        <p>Helped build online registration, renewal and relocation for travel agencies.</p>
+        <p class="soft">PHP, MySQL</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
   <h2>Publications</h2>
   <ul class="stack">
     <li>
@@ -117,7 +197,7 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
   </ul>
 </section>
 
-<section>
+<section id="education">
   <h2>Education</h2>
   <div class="stack">
     <h3>B.Sc. in Computer Science and Engineering</h3>
@@ -128,7 +208,8 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
 
 <section id="certificates">
   <h2>Certificates</h2>
-  <ul class="certs">
+  <div class="gallery">
+  <ul class="certs" id="certs">
     <li>
       <a href="certificates/udemy-penetration-testing.pdf" target="_blank" rel="noopener"><img src="certificates/udemy-penetration-testing.jpg" alt="">Website Hacking / Penetration Testing</a>
       <p class="soft">Udemy, Jan 2024</p>
@@ -138,8 +219,54 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft)}
       <p class="soft">CSL Training, 40 hours, 2023</p>
     </li>
   </ul>
+  <div class="arrows" id="arrows" hidden>
+    <button type="button" data-step="-1">Previous</button>
+    <button type="button" data-step="1">Next</button>
+  </div>
+  </div>
 </section>
 </main>
 <footer><div class="wrap">Contact: <a href="mailto:md.mh.reza76@gmail.com">md.mh.reza76@gmail.com</a></div></footer>
+<script>
+(function(){
+  var list=document.getElementById('certs'),arrows=document.getElementById('arrows'),buttons=arrows.querySelectorAll('button');
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+  function update(){
+    var max=list.scrollWidth-list.clientWidth;
+    arrows.hidden=max<8;
+    buttons[0].disabled=list.scrollLeft<8;
+    buttons[1].disabled=list.scrollLeft>max-8;
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){
+    var smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    list.scrollBy({left:b.dataset.step*(list.firstElementChild.offsetWidth+28),behavior:smooth?'smooth':'auto'});
+  })});
+  list.addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  update();
+  fetch('certificates/certificates.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(items){
+    if(!items.length)return;
+    var all=document.createDocumentFragment();
+    items.forEach(function(c){
+      var li=el('li'),a=el('a'),image=c.preview||(/\.(jpe?g|png|webp)$/i.test(c.file)?c.file:'');
+      a.href=/^https:/.test(c.file)?c.file:'certificates/'+encodeURIComponent(c.file);
+      a.target='_blank';a.rel='noopener';
+      if(image){var i=el('img');i.src='certificates/'+encodeURIComponent(image);i.alt='';a.append(i)}
+      else a.append(el('span','noimg','Open certificate'));
+      a.append(c.title);li.append(a,el('p','soft',c.details));all.append(li);
+    });
+    list.replaceChildren(all);update();
+  }).catch(function(){});
+
+  var links=[].slice.call(document.querySelectorAll('.menu a')),sections=links.map(function(a){return document.querySelector(a.hash)});
+  function mark(){
+    var now=-1;
+    sections.forEach(function(s,i){if(s.getBoundingClientRect().top<160)now=i});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-100)now=sections.length-1;
+    links.forEach(function(a,i){if(i===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }
+  addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script>
 </body>
 </html>
